@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 150" width="450" height="150" role="img" aria-label="Virtual Pick">
+  <style>
+    .box .t { fill: #d6cfc4; } .box .l { fill: #b8aea0; } .box .r { fill: #9d9384; }
+    .box polygon, .pick polygon { stroke: #3d434a; stroke-width: 1.2; stroke-linejoin: round; }
+    .pick .t { fill: #a9bccd; } .pick .l { fill: #6f8aa3; } .pick .r { fill: #56708a; }
+    .ghost polygon { fill: none; stroke: #6f8aa3; stroke-width: 1.6; stroke-dasharray: 4 3; stroke-linejoin: round; }
+    .ghost .t { fill: #6f8aa3; fill-opacity: 0.12; }
+    .tool { stroke: #1f2933; } .cup { fill: #1f2933; }
+    .w1 { fill: #1f2933; } .w2 { fill: #56708a; }
+    @media (prefers-color-scheme: dark) { .tool { stroke: #d8dee6; } .cup { fill: #d8dee6; } .w1 { fill: #e6edf3; } .w2 { fill: #9bb2c8; } }
+  </style>
+  <g class="box"><polygon class="t" points="49.6,93.6 70.4,105.6 49.6,117.6 28.8,105.6"/><polygon class="l" points="28.8,129.6 49.6,141.6 49.6,117.6 28.8,105.6"/><polygon class="r" points="70.4,129.6 49.6,141.6 49.6,117.6 70.4,105.6"/></g><g class="box"><polygon class="t" points="28.8,81.6 49.6,93.6 28.8,105.6 8.0,93.6"/><polygon class="l" points="8.0,117.6 28.8,129.6 28.8,105.6 8.0,93.6"/><polygon class="r" points="49.6,117.6 28.8,129.6 28.8,105.6 49.6,93.6"/></g><g class="box"><polygon class="t" points="70.4,81.6 91.1,93.6 70.4,105.6 49.6,93.6"/><polygon class="l" points="49.6,117.6 70.4,129.6 70.4,105.6 49.6,93.6"/><polygon class="r" points="91.1,117.6 70.4,129.6 70.4,105.6 91.1,93.6"/></g><g class="box"><polygon class="t" points="49.6,69.6 70.4,81.6 49.6,93.6 28.8,81.6"/><polygon class="l" points="28.8,105.6 49.6,117.6 49.6,93.6 28.8,81.6"/><polygon class="r" points="70.4,105.6 49.6,117.6 49.6,93.6 70.4,81.6"/></g><g class="ghost"><polygon class="t" points="49.6,45.6 70.4,57.6 49.6,69.6 28.8,57.6"/><polygon class="l" points="28.8,81.6 49.6,93.6 49.6,69.6 28.8,57.6"/><polygon class="r" points="70.4,81.6 49.6,93.6 49.6,69.6 70.4,57.6"/></g><g class="pick"><polygon class="t" points="49.6,14.4 70.4,26.4 49.6,38.4 28.8,26.4"/><polygon class="l" points="28.8,50.4 49.6,62.4 49.6,38.4 28.8,26.4"/><polygon class="r" points="70.4,50.4 49.6,62.4 49.6,38.4 70.4,26.4"/></g>
+  <line class="tool" x1="49.6" y1="8.4" x2="49.6" y2="20.4" stroke-width="3" stroke-linecap="round"/>
+  <path class="cup" d="M40.6 19.4 h18 l-3 6 h-12 z"/>
+  <text x="125" y="96" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="58" letter-spacing="-1.5">
+    <tspan class="w1" font-weight="500">Virtual</tspan><tspan class="w2" font-weight="800" dx="14">Pick</tspan>
+  </text>
+</svg>

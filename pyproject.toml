@@ -1,0 +1,87 @@
+[project]
+name = "virtual-pick"
+version = "0.1.0"
+description = "Virtual bin picking: pick from RGB-D, imagine the scene after the pick, check it against physics."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Michael Gross" }]
+keywords = [
+    "robotics", "bin-picking", "depalletizing", "inpainting", "amodal-completion", "rgb-d",
+    "mujoco", "simulation", "segmentation", "sam2", "lama", "onnx",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=2",
+    "opencv-python-headless",
+    "pillow",
+    "mujoco>=3.3",
+    "onnxruntime-gpu; platform_machine == 'x86_64' or platform_machine == 'AMD64'",
+    "onnxruntime; platform_machine != 'x86_64' and platform_machine != 'AMD64'",
+    "huggingface-hub",
+]
+
+[project.optional-dependencies]
+# CUDA 13 runtime + cuDNN from PyPI (~1.5 GB); needs an NVIDIA driver, no system CUDA install
+gpu = ["onnxruntime-gpu[cuda,cudnn]; platform_machine == 'x86_64' or platform_machine == 'AMD64'"]
+# ObjectClear inpainter: PyTorch + diffusers, CUDA GPU with ~7 GB
+diffusion = [
+    "accelerate>=1.16.0",
+    "diffusers>=0.35",
+    "safetensors>=0.8.0",
+    "scipy>=1.17.1",
+    "torch>=2.6",
+    "torchvision>=0.29.1",
+    "transformers>=5.27.1",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+vpick = "virtual_pick.cli:main"
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[project.urls]
+Homepage = "https://github.com/MGross21/virtual-pick"
+Repository = "https://github.com/MGross21/virtual-pick"
+Issues = "https://github.com/MGross21/virtual-pick/issues"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "virtual_pick.planner.PlannerConfig", "virtual_pick.camera.DepthNoise",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
